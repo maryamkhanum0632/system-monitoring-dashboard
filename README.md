@@ -1,16 +1,47 @@
-# React + Vite
+# System Monitoring Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A real-time dashboard for monitoring CPU, memory, disk usage, uptime, and system information.
 
-Currently, two official plugins are available:
+## System Architecture
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```mermaid
+flowchart TD
+ A[User Browser] --> B[React Dashboard]
+ B -->|Fetch every 3 seconds| C[Express API]
+ C -->|GET /api/metrics| D[systeminformation Package]
+ D --> E[CPU Metrics]
+ D --> F[Memory Metrics]
+ D --> G[Disk Metrics]
+ D --> H[OS and Hardware Details]
+ E --> C
+ F --> C
+ G --> C
+ H --> C
+ C -->|JSON Response| B
+ I[Docker Multi-Stage Build] --> J[React Production Build]
+ J --> C
+ C --> K[Port 5000]
+```
 
-## React Compiler
+## Technology Stack
+- Frontend: React and Vite
+- Backend: Node.js and Express
+- System Metrics: systeminformation
+- Containerization: Docker Multi-Stage Build
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
+- Live CPU, memory, and disk monitoring
+- Automatic refresh every 3 seconds
+- System uptime and hardware information
+- Warning and critical status indicators
+- Docker-based deployment
 
-## Expanding the ESLint configuration
+## API
+- GET /api/metrics — Returns system metrics and hardware information.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run Locally
+Frontend: `npm install && npm run dev`
+
+Backend: `cd server && npm install && node server.js`
+
+Express server runs on port 5000.
